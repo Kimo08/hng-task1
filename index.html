@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Card</title>
+    <style>
+      :root {
+        --primary: #2563eb;
+        --bg: #f8fafc;
+        --card-bg: #ffffff;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --border: #e2e8f0;
+        --high-priority: #ef4444;
+        --medium-priority: #f59e0b;
+        --low-priority: #10b981;
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: var(--bg);
+        display: flex;
+        justify-content: center;
+        padding: 2rem 1rem;
+        color: var(--text-main);
+      }
+
+      /* Root Card Container */
+      .todo-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        width: 100%;
+        max-width: 450px;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        transition: transform 0.2s ease;
+      }
+
+      .todo-card.is-done {
+        opacity: 0.8;
+        background-color: #f1f5f9;
+      }
+
+      /* Header Area */
+      .card-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 1rem;
+      }
+
+      .checkbox-container {
+        display: flex;
+        align-items: center;
+        margin-top: 4px;
+      }
+
+      input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: var(--primary);
+      }
+
+      .title-area {
+        flex-grow: 1;
+      }
+
+      .todo-title {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .is-done .todo-title {
+        text-decoration: line-through;
+        color: var(--text-muted);
+      }
+
+      .todo-description {
+        margin: 0.5rem 0 1rem 0;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      /* Badges & Meta */
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 9999px;
+        text-transform: uppercase;
+      }
+
+      .priority-high {
+        background: #fee2e2;
+        color: var(--high-priority);
+      }
+      .status-pill {
+        background: #e0f2fe;
+        color: var(--primary);
+      }
+
+      .date-info {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Tags */
+      .tags-list {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .tag-chip {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      /* Actions */
+      .card-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        border-top: 1px solid var(--border);
+        padding-top: 1rem;
+      }
+
+      .btn {
+        background: none;
+        border: 1px solid var(--border);
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      .btn:hover {
+        background: #f8fafc;
+        border-color: #cbd5e1;
+      }
+      .btn:focus {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+
+      .btn-delete:hover {
+        color: var(--high-priority);
+        border-color: #fecaca;
+      }
+
+      @media (max-width: 400px) {
+        .todo-card {
+          border-radius: 0;
+          border-left: none;
+          border-right: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <article class="todo-card" data-testid="test-todo-card">
+      <div class="card-header">
+        <div class="checkbox-container">
+          <input
+            type="checkbox"
+            id="todo-toggle"
+            data-testid="test-todo-complete-toggle"
+            aria-label="Mark task as complete"
+          />
+        </div>
+        <div class="title-area">
+          <h2 class="todo-title" data-testid="test-todo-title">
+            HNG task 1: Design a Task Card Component
+          </h2>
+          <p class="todo-description" data-testid="test-todo-description">
+            Finalize the design and implementation of the task card component
+            for HNG internship task.
+          </p>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <span
+          class="badge priority-high"
+          data-testid="test-todo-priority"
+          aria-label="Priority: High"
+          >High</span
+        >
+        <span
+          class="badge status-pill"
+          data-testid="test-todo-status"
+          id="status-text"
+          >In Progress</span
+        >
+      </div>
+
+      <div class="date-info">
+        <time
+          id="due-date-display"
+          data-testid="test-todo-due-date"
+          datetime="2026-03-01T18:00"
+        ></time>
+        <time
+          id="time-remaining"
+          data-testid="test-todo-time-remaining"
+          aria-live="polite"
+        ></time>
+      </div>
+
+      <ul class="tags-list" role="list" data-testid="test-todo-tags">
+        <li class="tag-chip" data-testid="test-todo-tag-work">Work</li>
+        <li class="tag-chip" data-testid="test-todo-tag-urgent">Urgent</li>
+        <li class="tag-chip">Design</li>
+      </ul>
+
+      <div class="card-actions">
+        <button
+          class="btn"
+          data-testid="test-todo-edit-button"
+          onclick="console.log('Edit clicked')"
+        >
+          Edit
+        </button>
+        <button
+          class="btn btn-delete"
+          data-testid="test-todo-delete-button"
+          onclick="alert('Delete clicked')"
+        >
+          Delete
+        </button>
+      </div>
+    </article>
+
+    <script>
+      // Configuration
+      const dueDate = new Date("April 16, 2026 18:00:00");
+      const titleEl = document.querySelector(".todo-title");
+      const statusEl = document.getElementById("status-text");
+      const cardEl = document.querySelector(".todo-card");
+      const checkbox = document.getElementById("todo-toggle");
+
+      // Format Due Date Display
+      document.getElementById("due-date-display").textContent =
+        `Due ${dueDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
+
+      function updateTimeRemaining() {
+        const now = new Date();
+        const diff = dueDate - now;
+        const timeEl = document.getElementById("time-remaining");
+
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const days = Math.floor(hours / 24);
+
+        if (diff < 0) {
+          const overdueHrs = Math.abs(hours);
+          timeEl.textContent =
+            overdueHrs < 1 ? "Due now!" : `Overdue by ${overdueHrs} hours`;
+        } else if (days > 1) {
+          timeEl.textContent = `Due in ${days} days`;
+        } else if (days === 1) {
+          timeEl.textContent = "Due tomorrow";
+        } else {
+          timeEl.textContent = hours > 0 ? `Due in ${hours} hours` : "Due now!";
+        }
+      }
+
+      // Toggle logic
+      checkbox.addEventListener("change", (e) => {
+        if (e.target.checked) {
+          cardEl.classList.add("is-done");
+          statusEl.textContent = "Done";
+        } else {
+          cardEl.classList.remove("is-done");
+          statusEl.textContent = "In Progress";
+        }
+      });
+
+      // Initial run and interval
+      updateTimeRemaining();
+      setInterval(updateTimeRemaining, 60000);
+    </script>
+  </body>
+</html>
